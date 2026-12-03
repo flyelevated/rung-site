@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're invited to Rung</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><img src="icon.png" alt=""><a href="./">Rung</a>
+    <nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
+  <h1>A friend invited you to Rung</h1>
+  <p class="muted">Rung plans workouts that adapt to your recovery, time off, bodyweight and age.</p>
+  <div class="card" id="code-card" hidden>
+    <p>Your invite code:</p>
+    <p class="code" id="code"></p>
+    <p class="muted">Get Rung on the App Store, then enter this code in Profile → Enter a code.</p>
+  </div>
+  <p>Rung is available for iPhone on the App Store.</p>
+  <footer>© 2026 MiniGuard Tech</footer>
+</main>
+<script>
+  var c = new URLSearchParams(location.search).get("c");
+  if (c && /^[A-Za-z0-9-]{3,24}$/.test(c)) { document.getElementById("code").textContent = c.toUpperCase(); document.getElementById("code-card").hidden = false; }
+</script>
+</body>
+</html>
