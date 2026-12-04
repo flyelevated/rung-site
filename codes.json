@@ -1,3 +1,5 @@
 {
-  "codes": []
+  "codes": [
+    { "code": "TEST14", "kind": "creator", "name": "Rung test", "offering": "creators", "perk": "14-day free trial (test code)." }
+  ]
 }
