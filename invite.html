@@ -4,26 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You're invited to Rung</title>
+<meta name="description" content="You've been invited to Rung, the calisthenics and strength app that shows the date you'll reach your first pull-up.">
+<meta property="og:title" content="You're invited to Rung">
+<meta property="og:description" content="Your invite includes a free trial of Rung Pro. Get your first pull-up, and know the date you'll do it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rung">
+<meta property="og:image" content="https://flyelevated.github.io/rung-site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6841825399">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <header><img src="icon.png" alt=""><a href="./">Rung</a>
     <nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
-  <h1>A friend invited you to Rung</h1>
-  <p class="muted">Rung plans workouts that adapt to your recovery, time off, bodyweight and age.</p>
+  <h1 id="title">You're invited to Rung</h1>
+  <p class="lead">Get your first pull-up, and know the date you'll do it. Calisthenics and gym in one plan that adapts every workout.</p>
+
   <div class="card" id="code-card" hidden>
-    <p>Your invite code:</p>
+    <p class="muted small">Your code</p>
     <p class="code" id="code"></p>
-    <p class="muted">Get Rung on the App Store, then enter this code in Profile → Enter a code.</p>
+    <p class="perk" id="perk">Your code gives you a 14-day free trial of Rung Pro.</p>
+    <ol class="steps">
+      <li id="step-get">Get Rung on the App Store.</li>
+      <li>On the first screen, tap <strong>Have a code from a coach or friend?</strong> and enter the code. Already set up? Go to Profile → Enter a code.</li>
+    </ol>
+    <div class="actions">
+      <button class="btn secondary" id="copy" type="button">Copy code</button>
+      <a class="btn secondary" id="open" href="#">Open in Rung</a>
+    </div>
   </div>
-  <p>Rung is available for iPhone on the App Store.</p>
-  <footer>© 2026 MiniGuard Tech</footer>
+
+  <div class="actions" id="store"><a class="btn" href="https://apps.apple.com/app/id6841825399">Download on the App Store</a></div>
+  <p class="muted small" id="store-note">For iPhone. Android is coming soon.</p>
+  <footer>© 2026 MiniGuard Tech · <a href="support.html">Contact support</a></footer>
 </main>
 <script>
+  // Change to true once Rung is live on Google Play.
+  var ANDROID_LIVE = false;
+  var PLAY_URL = "https://play.google.com/store/apps/details?id=com.flyelevated.rung";
+  if (/Android/i.test(navigator.userAgent)) {
+    document.getElementById("store").innerHTML = ANDROID_LIVE ? '<a class="btn" href="' + PLAY_URL + '">Get it on Google Play</a>' : "";
+    document.getElementById("store-note").textContent = ANDROID_LIVE ? "For Android." : "Rung for Android is coming soon to Google Play. Save this link: your code will still work.";
+    document.getElementById("step-get").textContent = ANDROID_LIVE ? "Get Rung on Google Play." : "Get Rung on Google Play once it's out.";
+  }
   var c = new URLSearchParams(location.search).get("c");
-  if (c && /^[A-Za-z0-9-]{3,24}$/.test(c)) { document.getElementById("code").textContent = c.toUpperCase(); document.getElementById("code-card").hidden = false; }
+  if (c && /^[A-Za-z0-9-]{3,24}$/.test(c)) {
+    c = c.toUpperCase();
+    document.getElementById("code").textContent = c;
+    document.getElementById("code-card").hidden = false;
+    document.getElementById("open").href = "rung://code?c=" + encodeURIComponent(c);
+    document.getElementById("copy").onclick = function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(function () { b.textContent = "Copied"; }, function () { b.textContent = c; });
+    };
+    // Creator and coach codes: say who invited them and what the code gives.
+    fetch("codes.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      var e = (j.codes || []).filter(function (x) { return String(x.code).toUpperCase() === c && x.active !== false; })[0];
+      if (!e) return;
+      if (e.name) document.getElementById("title").textContent = e.name + " invited you to Rung";
+      if (e.perk) document.getElementById("perk").textContent = e.perk;
+    }).catch(function () {});
+  }
 </script>
 </body>
 </html>
